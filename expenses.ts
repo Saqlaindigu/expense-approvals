@@ -10,7 +10,7 @@ export function submit(description: string, amount: number): Expense {
   return {
     description,
     amount,
-    status: amount > approvalLimit ? "Pending" : "Approved",
+    status: amount >= approvalLimit ? "Pending" : "Approved",
   }
 }
 

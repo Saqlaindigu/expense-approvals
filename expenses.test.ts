@@ -11,7 +11,7 @@ test("above the limit, a manager must review", () => {
 })
 
 // Enable this policy check in Mission 2 to reproduce the reported issue.
-test.skip("exactly at the limit, a manager must review", () => {
+test("exactly at the limit, a manager must review", () => {
   assert.equal(submit("Desk", 10_000).status, "Pending")
 })
 
