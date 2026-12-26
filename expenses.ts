@@ -3,6 +3,7 @@ export const approvalLimit = 10_000
 export type Expense = {
   description: string
   amount: number
+  rejectionReason?: string
   status: "Pending" | "Approved" | "Rejected"
 }
 
@@ -25,7 +26,8 @@ export function approve(expense: Expense) {
   expense.status = "Approved"
 }
 
-export function reject(expense: Expense) {
+export function reject(expense: Expense, reason: string) {
   requirePending(expense)
   expense.status = "Rejected"
+  expense.rejectionReason = reason
 }

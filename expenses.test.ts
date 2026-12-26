@@ -10,13 +10,18 @@ test("above the limit, a manager must review", () => {
   assert.equal(submit("Desk", 10_001).status, "Pending")
 })
 
-// Enable this policy check in Mission 2 to reproduce the reported issue.
 test("exactly at the limit, a manager must review", () => {
   assert.equal(submit("Desk", 10_000).status, "Pending")
 })
 
 test("a manager can reject a pending expense", () => {
   const expense = submit("Business travel", 15_000)
-  reject(expense)
+  reject(expense, "Missing receipt")
   assert.equal(expense.status, "Rejected")
+})
+
+test("a rejected expense keeps the manager’s reason", () => {
+  const expense = submit("Train tickets", 12_000)
+  reject(expense, "Duplicate claim")
+  assert.equal(expense.rejectionReason, "Duplicate claim")
 })
