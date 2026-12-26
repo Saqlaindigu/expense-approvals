@@ -1,30 +1,33 @@
-# Expense approvals · Your first hour with Codex
+# All the tests pass. One expense shouldn't.
 
-You've inherited a small expense tool from another team. Finance says every expense of **10,000 or more** needs a manager's review. A colleague thinks one slipped through. Can you reproduce it, fix it and make rejections easier to understand?
+You've inherited another team's expense tool. Finance says every expense of **10,000 or more** needs manager approval. One slipped through. In the next hour, you'll use Codex to trace the decision, fix it and help staff understand rejections.
 
-A coding agent can read files, edit them and run commands in your project. You'll give Codex one task at a time and check its work before moving on. All amounts here are fictional whole currency units. Each run starts fresh in memory.
+The demo resets in memory each run. Assume valid positive whole-number amounts and verified identities.
 
-> **Safe habits**
-> Never paste secrets or confidential data. Always review changes. Always run tests yourself.
+## Before you begin
+- Use the Codex desktop app with team-approved access. Codex can read files, edit them and run commands.
+- Send quoted prompts in Codex chat. Run shell commands yourself in a terminal.
+- An approval request asks permission for a specific action. Read it first. It's safe to decline if unsure and ask for an explanation.
+- To interrupt Codex, click **Stop** beside the chat input. Check for edits already made.
+
+> **Safe habits** — Never paste secrets or confidential data. Always review changes and run tests yourself.
 
 ## Setup · 0–5 minutes
-
-First, open a terminal and check your Node version.
 
 ```sh
 node --version
 ```
 
-Use Node 22.18+ on the 22.x line or Node 24+. If needed, install [Node 24](https://nodejs.org/en/download) with npm. You'll also need Git and access to your team's approved Codex environment. The demo itself needs no account, keys or package installation.
+Use Node 22.18+ on the 22.x line or Node 24+, npm and Git. [Install Node](https://nodejs.org/en/download) if needed. No packages, keys or accounts are required for the demo.
 
-Copy the repository's clone URL (or its absolute folder path for a local workshop). Replace the quoted placeholder below, keeping the quotes.
+Replace the placeholder with the repository URL or an absolute local path.
 
 ```sh
 git clone "REPLACE_WITH_URL_OR_PATH" expense-approvals
 cd expense-approvals
 ```
 
-Open this cloned folder as a project in Codex. Start a new chat with the local folder selected. Paste each quoted prompt into that chat. Run the commands in your own terminal inside the same folder. Start on `main` and save the `solution` branch for comparison after the hour.
+Open that folder in Codex and start a local chat. Stay on `main`. Keep your terminal in the same folder.
 
 ## Run it · 5–10 minutes
 
@@ -33,76 +36,96 @@ npm start
 npm test
 ```
 
-Look for these lines before the manager acts.
-
 ```text
 Team lunch | 2,500 | Approved
 Office monitor | 10,000 | Approved
 Business travel | 15,000 | Pending
 ```
 
-The manager then rejects the travel expense. Expect **3 passed, 1 skipped**. Which purchase would you ask Finance about? What did the test suite leave unchecked?
+The manager then rejects travel. Expect **3 passed, 1 skipped**. Which expense breaks the rule?
 
-> **Undo**
-> In this fresh practice clone, run `git restore .` from the project root to discard **all unstaged edits to tracked files**, including your own. It leaves staged changes and new files alone. Save any work you want to keep first.
+### Review after every prompt
+
+```sh
+git status --short
+git diff HEAD
+npm test
+```
+
+Status lists changed files. Open any new files marked `??` separately. The diff shows staged and unstaged tracked edits. Read removals (−) and additions (+). Press q to exit the pager. Only keep edits after checking the diff and tests.
+
+> **Undo** — In this practice clone, `git restore .` from the root discards all unstaged tracked edits, including yours. It leaves staged edits and new files alone. Save work you want to keep first.
 
 ## Mission 1 · Ask the agent to explain the code · 10–20 minutes
 
-> Read this project without changing any files. Trace the 15,000 travel expense from submission through the manager's decision. Name the files and functions involved. Where would I look to check the policy? Stop after explaining.
+> Without changing files, trace the 15,000 travel expense from submission through the manager's decision. Name the files and functions involved. Where is the policy applied? Stop after explaining.
 
-Expect a trip from `demo.ts` to `submit` in `expenses.ts`, then from Pending to Rejected through `reject`.
-
-**Check the agent's work** — Open those functions and trace the calls yourself. Run `git diff` (no output) and `npm test` (3 passed, 1 skipped). Accept the explanation only if you can point to where the initial status is chosen.
+**Check the agent's work** — Trace `demo.ts` → `submit` → `reject` in `expenses.ts`. Can you point to the initial status decision? Run the review commands. Expect no changes and **3 passed, 1 skipped**.
 
 ## Mission 2 · Find and fix the planted bug · 20–35 minutes
 
-> Finance requires manager review for expenses of 10,000 or more. Enable the skipped test, run the suite and explain the failure. Only edit the test file. Stop before fixing the application.
+> Finance requires review for expenses of 10,000 or more. Enable the skipped test, run it and explain the failure. Only edit the test file. Stop before fixing the application.
 
-Run `git diff` and `npm test`. The diff shows removed lines with a minus and additions with a plus. Press q if Git opens a pager. Confirm the assertion stayed intact. Expect **3 passed, 1 failed**. The monitor was Approved when the test expected Pending.
+Run the review commands. Confirm the assertion stayed intact. Expect **3 passed, 1 failed**. The monitor was Approved when the test expected Pending.
 
-> Make the smallest change to the application that fixes the failing test. Keep the tests unchanged. Run them and explain what happens at 9,999, 10,000 and 10,001.
+> Make the smallest application change that fixes the failing test. Keep tests unchanged. Run them and explain what happens at 9,999, 10,000 and 10,001.
 
-**Check the agent's work** — Run these commands yourself.
+**Check the agent's work** — Repeat the review commands. Expect only the enabled test and a small policy change. Verify **4 passed, 0 skipped**. Run `npm start`. The monitor should be Pending and lunch Approved. If the agent says it's fixed but a test still fails, trust the test.
 
-```sh
-git diff
-npm test
-npm start
-```
-
-Expect only the enabled test and a small policy change. Look for **4 passed, 0 skipped** and a Pending monitor. Lunch should still be Approved. If the agent says it's fixed but a test still fails, trust the test.
-
-Once satisfied, accept any pending edits and save a local checkpoint so you can undo Mission 3 independently.
+Save a checkpoint so you can undo Mission 3 separately.
 
 ```sh
 git add expenses.ts expenses.test.ts
-git -c user.name="Workshop" -c user.email="workshop@example.invalid" commit -m "Require review at the approval limit"
+git commit -m "Require review at the approval limit"
 ```
+
+If Git reports a missing identity, use `git -c user.name="Workshop" -c user.email="workshop@example.invalid" commit -m "Require review at the approval limit"` for this practice commit.
+
+### Four ingredients to reuse
+
+| Ingredient | Example |
+| --- | --- |
+| Context | Finance requires review at 10,000 or more. |
+| Task | Fix the failing boundary case. |
+| Constraints | Keep the change small and preserve the tests. |
+| Verification | Run tests and explain the results below, at and above the limit. |
 
 ## Mission 3 · Add a rejection reason with a test · 35–55 minutes
 
-> Managers want staff to know why an expense was rejected. Make reject accept a reason and store it on the expense. Update existing calls and display “Missing receipt” for the rejected travel expense in the demo. Add one test that checks the saved reason. Keep all four existing checks and run the suite.
+> Make reject accept a reason and store it on the expense. Update existing calls. Display “Missing receipt” for rejected travel in the demo. Add one test for the saved reason. Keep all four existing checks and run the suite.
 
-Expect changes in the expense model, the demo and the tests.
+**Check the agent's work** — Run the review commands. Inspect the model, demo and tests. Does the new test check the saved reason or just the status? Expect **5 passed, 0 skipped**. Run `npm start`. Only rejected travel should show Missing receipt. The monitor should still be Pending.
 
-**Check the agent's work** — Run the following before accepting.
+## Write your own prompt · 55–60 minutes
 
-```sh
-git diff
-npm test
-npm start
-```
+Can a manager reject an already-approved expense? Use the four ingredients to ask Codex to investigate and explain only, without changing files. Check its explanation against the code. Compare status and diff before and after to confirm your Mission 3 work is unchanged.
 
-Read the new assertion. Does it check the stored reason, or could it pass just because the status is Rejected? Expect **5 passed, 0 skipped**. Only the rejected travel line should show Missing receipt. Confirm the monitor still needs review, then keep the changes.
-
-## Wrap up · 55–60 minutes
-
-Explain to a teammate why the initial green run missed the problem. Show the test that now catches it. For an optional comparison without switching branches, run `git diff origin/solution -- expenses.ts expenses.test.ts demo.ts`. Different implementations can meet the same policy.
+Optional comparison with the reference implementation — `git diff origin/solution -- expenses.ts expenses.test.ts demo.ts`. Different implementations can meet the same policy.
 
 ## Author's notes
 
-I used Codex to build the starter and rehearse the missions in a separate clone. I checked the initial output, reproduced the failure before editing the rule, then reran the demo and tests after each change. Node runs the erasable TypeScript directly without type checking.
+I built the starter with Codex and rehearsed the missions in a separate clone. Node runs the TypeScript without type checking.
 
-One change I'd make after the first workshop is to replace the scripted travel decision with a learner-chosen example so each pair has to predict a new outcome.
+| Clean clone check | Result |
+| --- | --- |
+| Node 22.18.0 and 24.24.0 | Both branches ran without installing packages |
+| main | 3 passed, 1 skipped |
+| Mission 2 | 1 expected failure, then 4 passed |
+| solution | 5 passed, 0 skipped |
+
+No first-time user has tried the workshop yet.
+
+**What I'd change** — [To complete after the first user test.]
 
 [Four-week team program](program.md)
+
+## Troubleshooting
+
+| If Codex… | Try this |
+| --- | --- |
+| Fixes the bug too soon | Undo the edits and repeat the reproduction prompt. |
+| Changes the expected result | Restore the original assertion and ask for an application fix. |
+| Adds a package | Ask for a version using only built-in Node features. |
+| Reports success while tests fail | Share the failing assertion and ask for a diagnosis before edits. |
+
+> Stop making changes. Explain which files you modified, why you modified them, and which of my original instructions you followed. Wait for my confirmation before continuing.
