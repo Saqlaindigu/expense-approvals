@@ -20,10 +20,10 @@ node --version
 
 Use Node 22.18+ on the 22.x line or Node 24+, npm and Git. [Install Node](https://nodejs.org/en/download) if needed. No packages, keys or accounts are required for the demo.
 
-Replace the placeholder with the repository URL or an absolute local path.
+Clone the starter project.
 
 ```sh
-git clone "REPLACE_WITH_URL_OR_PATH" expense-approvals
+git clone https://github.com/saqlaindigu/expense-approvals.git expense-approvals
 cd expense-approvals
 ```
 
@@ -115,7 +115,7 @@ I built the starter with Codex and rehearsed the missions in a separate clone. N
 
 No first-time user has tried the workshop yet.
 
-**What I'd change** — [To complete after the first user test.]
+**What I'd change** — I’d give learners the rejection-reason task without a prepared prompt and offer a hint if they get stuck. That would show whether they can scope a change and verify it independently.
 
 [Four-week team program](program.md)
 
